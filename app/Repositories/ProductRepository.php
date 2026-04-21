@@ -29,10 +29,21 @@ class ProductRepository
 
     public function update(Product $product, array $data)
     {
-        \Log::info('Repository: Update method reached!'); // أضف هذا السطر
+        \Log::info('--- Start Update Debugging ---');
+        \Log::info('Data received in Repository:', $data); // 1. لنرى ما الذي وصل فعلاً
+
         $product->fill($data);
-        $product->save();
-        return $product;
+
+
+        \Log::info('Dirty data (what Laravel thinks changed):', $product->getDirty());
+
+        $result = $product->save();
+
+        \Log::info('Save result:', ['success' => $result]);
+        \Log::info('Was changed:', ['changed' => $product->wasChanged()]);
+        \Log::info('--- End Update Debugging ---');
+
+        return $product->refresh();
     }
 
     public function delete(Product $product)

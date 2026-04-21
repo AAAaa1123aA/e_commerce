@@ -48,6 +48,8 @@ class ProductController extends Controller
 
     public function update(UpdateProductRequest $request, $id)
     {
+        \Log::info('Raw Request Data:', $request->all());
+        \Log::info('Validated Data:', $request->validated());
         $product = $this->productService->updateProduct($id, $request->validated());
 
         return response()->json([
